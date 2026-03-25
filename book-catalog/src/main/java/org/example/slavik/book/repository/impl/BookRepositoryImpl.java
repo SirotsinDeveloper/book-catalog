@@ -10,6 +10,7 @@ import java.util.Optional;
 
 public class BookRepositoryImpl implements BookRepository {
     private final List<Book> books = new ArrayList<>();
+
     @Override
     public Book save(Book book) {
         for (int i = 0; i < books.size(); i++) {
@@ -36,12 +37,9 @@ public class BookRepositoryImpl implements BookRepository {
 
     @Override
     public Optional<Book> findById(int id) {
-        for (Book book : books) {
-            if (book.getId() == id){
-                return Optional.of(book);
-            }
-        }
-        return Optional.empty();
+        return books.stream()
+                .filter(b -> b.getId() == id)
+                .findFirst();
     }
 
     @Override
@@ -55,12 +53,9 @@ public class BookRepositoryImpl implements BookRepository {
             return findAll();
         }
         String temp = name.toLowerCase(Locale.ROOT);
-        List<Book> result = new ArrayList<>();
-        for (Book book : books) {
-            if (book.getNameBook().toLowerCase(Locale.ROOT).contains(temp)) {
-                result.add(book);
-            }
-        }
-        return result;
+        return books.stream()
+                .filter(b -> b.getNameBook().toLowerCase().contains(temp))
+                .toList();
     }
+
 }

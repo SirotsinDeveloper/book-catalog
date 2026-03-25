@@ -11,9 +11,10 @@ public class Book {
     private final int id;
     private final String authorName;
     private final String nameBook;
+    private BookStatus bookStatus;
     private final int year;
 
-    public Book(int id, String authorName, String nameBook, int year) {
+    public Book(int id, String authorName, String nameBook, BookStatus bookStatus, int year) {
         if (nameBook == null || nameBook.isBlank()) {
             throw new IllegalArgumentException("Имя книги не может быть пустым");
         }
@@ -23,6 +24,8 @@ public class Book {
         this.id = id;
         this.authorName = authorName;
         this.nameBook = nameBook;
+        this.bookStatus = bookStatus;
         this.year = year;
     }
+
 }

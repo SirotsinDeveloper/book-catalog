@@ -1,6 +1,7 @@
 package org.example.slavik;
 
 import org.example.slavik.book.model.Book;
+import org.example.slavik.book.model.BookStatus;
 import org.example.slavik.book.repository.impl.BookRepositoryImpl;
 import org.example.slavik.book.repository.BookRepository;
 import org.example.slavik.book.service.impl.BookServiceImpl;
@@ -31,17 +32,22 @@ public class Main {
                         String title = scanner.nextLine().trim();
                         System.out.print("Автор: ");
                         String author = scanner.nextLine().trim();
-                        System.out.print("Год: ");
-                        int year;
+                        System.out.println("Статус книги: 1) Доступно, 2) Недоступно");
+                        int statusCode;
                         try {
+                            statusCode = Integer.parseInt(scanner.nextLine().trim());
+                            BookStatus bookStatus = switch (statusCode) {
+                                case 1 -> BookStatus.AVAILABLE;
+                                case 2 -> BookStatus.UNAVAILABLE;
+                                default -> throw new IllegalArgumentException("Не правильное число: либо 1, либо 2");
+                            };
+                            System.out.print("Год: ");
+                            int year;
                             year = Integer.parseInt(scanner.nextLine().trim());
-                        } catch (NumberFormatException e) {
-                            System.out.println("Год должен быть числом.");
-                            break;
-                        }
-                        try {
-                            Book created = bookService.addBook(title, author, year);
+                            Book created = bookService.addBook(title, author, bookStatus, year);
                             System.out.println("Добавлено: " + created);
+                        } catch (NumberFormatException e) {
+                            System.out.println("Введите число 1 или 2");
                         } catch (IllegalArgumentException e) {
                             System.out.println("Ошибка: " + e.getMessage());
                         }

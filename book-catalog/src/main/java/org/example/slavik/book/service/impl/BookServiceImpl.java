@@ -1,6 +1,8 @@
 package org.example.slavik.book.service.impl;
 
 import org.example.slavik.book.model.Book;
+import org.example.slavik.book.model.BookStatus;
+import org.example.slavik.book.model.dto.BookUpdateDto;
 import org.example.slavik.book.repository.BookRepository;
 import org.example.slavik.book.service.BookService;
 
@@ -15,8 +17,8 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public Book addBook(String bookName, String authorName, int date) {
-        Book book = new Book(nextId++, bookName, authorName, date);
+    public Book addBook(String bookName, String authorName, BookStatus bookStatus, int date) {
+        Book book = new Book(nextId++, bookName, authorName, bookStatus, date);
         bookRepository.save(book);
         return book;
     }
@@ -24,6 +26,17 @@ public class BookServiceImpl implements BookService {
     @Override
     public boolean deleteById(int id) {
         return bookRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean update(int id, BookUpdateDto bookUpdateDto) {
+        if (bookUpdateDto == null) {
+            return false;
+        }
+
+        Book updateBook = bookRepository.findById(id).orElseThrow(() -> new RuntimeException(""));
+        updateBook.setBookStatus(bookUpdateDto.getBookStatus());
+        return true;
     }
 
     @Override
@@ -38,7 +51,7 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public String printBooks(Book book) {
-        return  "Название книги: " + book.getNameBook() +
+        return "Название книги: " + book.getNameBook() +
                 " \nИмя автора: " + book.getAuthorName() +
                 " \nГод издания: " + book.getYear() + "\n";
     }
